@@ -1,0 +1,298 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #d6cfc8;
+  font-family: sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  gap: 20px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar button {
+  padding: 8px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.toolbar button:hover { background: #444; }
+
+.btn-danger { background: #c0392b !important; }
+.btn-danger:hover { background: #e74c3c !important; }
+
+.toolbar-sep { width: 1px; height: 20px; background: #555; margin: 0 2px; }
+.toolbar-label { font-size: 12px; color: #aaa; }
+
+.hint { font-size: 12px; color: #888; }
+
+/* A4 landscape */
+.a4 {
+  position: relative;
+  width: 1123px;
+  height: 794px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Crown container: matches crown image dimensions */
+.crown-stage {
+  position: relative;
+  width: 1000px;
+  height: 245px;
+  isolation: isolate;
+}
+
+/* Masked photo layer — same size as stage */
+.crown-mask {
+  position: absolute;
+  inset: 0;
+  mask-image: url(/crown.png);
+  -webkit-mask-image: url(/crown.png);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Fairy gradient layer — masked to crown shape, sits over photos */
+.crown-gradient {
+  position: absolute;
+  inset: 0;
+  mask-image: url(/crown.png);
+  -webkit-mask-image: url(/crown.png);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Gradient picker bar */
+.gradient-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 1123px;
+}
+
+.grad-swatch {
+  height: 32px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.6);
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.grad-swatch:hover { transform: scale(1.05); }
+.grad-active { border-color: #333 !important; }
+
+.grad-sep { width: 1px; height: 24px; background: #ccc; margin: 0 4px; }
+
+.grad-action {
+  padding: 6px 14px;
+  font-size: 12px;
+  border: none;
+  border-radius: 16px;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
+.grad-action:hover { background: #555; }
+
+.grad-angle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #555;
+}
+
+.grad-angle input { width: 90px; cursor: pointer; }
+
+/* Thin outline for cut guide */
+.crown-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.08;
+}
+
+.photo {
+  position: absolute;
+  height: 90px;
+  width: auto;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.photo-selected {
+  outline: 3px solid #e74c3c;
+  outline-offset: 2px;
+}
+
+.resize-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid #e74c3c;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: nwse-resize;
+  pointer-events: all;
+}
+
+.photo-actions {
+  position: absolute;
+  transform: translateY(calc(-100% - 6px));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 4px 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.photo-actions button {
+  padding: 3px 7px;
+  font-size: 11px;
+  border: none;
+  border-radius: 5px;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.photo-actions button:hover { background: #555; }
+
+.pa-sep { width: 1px; height: 16px; background: #444; margin: 0 2px; }
+.pa-val { font-size: 11px; color: #ccc; padding: 0 3px; min-width: 28px; text-align: center; }
+.pa-remove { background: #7f1d1d !important; }
+.pa-remove:hover { background: #b91c1c !important; }
+.pa-done { background: #374151 !important; }
+
+/* Gallery */
+.gallery {
+  width: 1123px;
+  padding: 20px 0;
+}
+
+.gallery h3 {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gallery-item-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.gallery-item {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.gallery-item:hover { border-color: #aaa; }
+
+.gallery-armed {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 2px #e74c3c44;
+}
+
+.gallery-item img {
+  display: block;
+  height: 70px; /* overridden by inline style */
+  width: auto;
+  max-width: 200px;
+  object-fit: cover;
+}
+
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gallery-controls button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  border: none;
+  border-radius: 4px;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-controls button:hover:not(:disabled) { background: #555; }
+.gallery-controls button:disabled { opacity: 0.3; cursor: default; }
+
+.count {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  min-width: 18px;
+  text-align: center;
+}
+
+.armed {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: none; }
+  .no-print { display: none !important; }
+  .app { padding: 0; }
+  .a4 { box-shadow: none; width: 297mm; height: 210mm; }
+}
